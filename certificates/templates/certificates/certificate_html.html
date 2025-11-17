@@ -1,0 +1,51 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>Certificate - {{ cert.recipient_name }}</title>
+  <link rel="stylesheet" href="{% static 'certificates/css/certificate.css' %}">
+</head>
+<body class="certificate">
+  <div class="border">
+    <header class="top">
+      <img src="{% static 'certificates/images/nxtsync_logo.png' %}" class="logo" alt="Nxtsync">
+      <img src="{% static 'certificates/images/iso_badge.png' %}" class="iso" alt="ISO">
+    </header>
+
+    <h1>INTERNSHIP COMPLETION CERTIFICATE</h1>
+
+    <h2 class="recipient">{{ cert.recipient_name|default:"__________________" }}</h2>
+
+    <p class="desc">has successfully completed the internship in <strong>{{ cert.domain }}</strong> conducted by <strong>{{ cert.company_name }}</strong>.</p>
+
+    <p class="duration">From: {{ cert.from_date }} &nbsp; To: {{ cert.to_date }}</p>
+    <p class="issue">Issue Date: {{ cert.issue_date }}</p>
+    <p class="approval">{{ cert.aicte_approval_line }}</p>
+
+    <div class="bottom">
+      <div class="qr">
+        {% if cert.qr_image %}
+          <img src="{{ cert.qr_image.url }}" alt="QR Code">
+        {% else %}
+          <div class="placeholder-qr">QR</div>
+        {% endif %}
+      </div>
+
+      <div class="signs">
+        <div class="sig">
+          <img src="{% static 'certificates/images/sig_ceo.png' %}" alt="CEO">
+          <p>CEO – Ranga Sai Kumar</p>
+        </div>
+        <div class="sig">
+          <img src="{% static 'certificates/images/sig_coo.png' %}" alt="COO">
+          <p>COO – Anil</p>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      {{ cert.company_name }} – Transforming Talent Into Opportunity | LinkedIn: {{ cert.linkedin }} | Email: {{ cert.contact_email }} | Phone: {{ cert.contact_phone }}
+    </footer>
+  </div>
+</body>
+</html>

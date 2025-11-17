@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Internship Verification - NxtSync</title>
+
+<style>
+  .watermark {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        width: 500px;
+        height: auto;
+        opacity: 0.10;
+        transform: translate(-50%, -50%);
+        z-index: 0;
+        pointer-events: none;
+    }
+
+    body {
+        margin: 0;
+        background-color: bisque;
+        background-size:cover;
+        font-family: "Poppins", sans-serif;
+        color: #fff;
+        display: flex;
+        justify-content: center;
+        padding: 40px 10px;
+    }
+
+    .container {
+        width: 95%;
+        max-width: 900px;
+        background-color:bisque;
+        color: #222;
+        padding: 30px;
+        border-radius: 18px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+        animation: fadeIn 1.5s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pop {
+        0% { transform: scale(0.8); opacity: 0; }
+        100% { transform: scale(1); opacity: 1; }
+    }
+
+    h2 {
+        text-align: center;
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 25px;
+        color: #0f4c75;
+    }
+
+    .company-logo {
+        text-align: left;
+        margin-bottom: 25px;
+    }
+
+    .company-logo img {
+        width: 180px;
+        object-fit: contain;
+        animation: pop 1s ease-in-out;
+    }
+
+    .logo-vertical {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+        margin-bottom: 30px;
+    }
+
+    .logo-vertical img {
+        width: 150px;
+        height: 150px;
+        object-fit: contain;
+        filter: drop-shadow(0 4px 10px rgba(0,0,0,0.3));
+        animation: pop 0.8s ease-in-out;
+        transition: transform 0.3s ease;
+    }
+
+    .logo-vertical img:hover {
+        transform: scale(1.12);
+    }
+
+    .info-box {
+        background: #eef4f6;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        width: 80%;
+        margin: auto;
+        text-align: center;
+        font-size: 18px;
+        animation: fadeIn 1.2s ease-in-out;
+    }
+
+    .info-box p {
+        margin: 8px 0;
+        font-weight: 600;
+    }
+
+    .certificate-img {
+        width: 100%;
+        max-width: 700px;
+        display: block;
+        margin: 25px auto;
+        border-radius: 14px;
+        border: 3px solid #dce3e6;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        animation: fadeIn 1.3s ease-in-out;
+        transition: transform 0.3s ease;
+    }
+
+    .certificate-img:hover {
+        transform: scale(1.03);
+    }
+
+    .footer {
+        margin-top: 40px;
+        background: #0f4c75;
+        color: #fff;
+        padding: 25px;
+        border-radius: 14px;
+        text-align: center;
+        animation: fadeIn 1.6s ease-in-out;
+    }
+
+    .footer a {
+        color: #76d4ff;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+</style>
+
+</head>
+<body>
+
+    <img src="https://res.cloudinary.com/dpuo8rzhe/image/upload/v1749635641/NS_NEW_LOGO-removebg-preview_qm2kh5.png" class="watermark" alt="Watermark">
+
+<div class="container">
+
+    <div class="company-logo">
+        <img src="https://res.cloudinary.com/dpuo8rzhe/image/upload/v1749635641/NS_NEW_LOGO-removebg-preview_qm2kh5.png" alt="Company Logo">
+    </div>
+
+    <h2>Approved By</h2>
+
+    <div class="logo-vertical">
+        <img src="https://png.pngtree.com/png-clipart/20250514/original/pngtree-iso-9001-certified-company-golden-logo-badge-vector-png-image_20971746.png" alt="ISO Logo">
+        <img src="https://vectorseek.com/wp-content/uploads/2023/09/AICTE-Logo-Vector.svg-.png" alt="AICTE Logo">
+    </div>
+
+    <h2>Internship Completion Certificate</h2>
+
+    <div class="info-box">
+        <p><b>NAME:</b> {{ cert.recipient_name }}</p>
+        <p><b>DOMAIN:</b> {{ cert.domain }}</p>
+        <p><b>ISSUED DATE:</b> {{ cert.issue_date|date:"d/m/Y" }}</p>
+    </div>
+
+    {% if cert.certificate_image %}
+    <img src="{{ cert.certificate_image.url }}" class="certificate-img" alt="Certificate">
+    {% else %}
+    <p style="text-align: center; color: red;">Certificate image not available</p>
+    {% endif %}
+
+    <div class="footer">
+        <p><strong>Email:</strong> <a href="mailto:{{ cert.contact_email }}">{{ cert.contact_email }}</a></p>
+        <p><strong>Contact:</strong> {{ cert.contact_phone }}</p>
+        <p>© NxtSync Pvt. Ltd — Internship Verification Portal</p>
+    </div>
+
+</div>
+
+</body>
+</html>

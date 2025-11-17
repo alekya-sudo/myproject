@@ -1,0 +1,19 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>Create Certificate</title>
+</head>
+<body>
+  <h1>Create New Certificate</h1>
+  <form method="post">
+    {% csrf_token %}
+    <label>Name: <input type="text" name="name" required></label><br>
+    <label>Domain: <input type="text" name="domain" value="Full Stack Web Development"></label><br>
+    <label>From Date: <input type="date" name="from_date" required></label><br>
+    <label>To Date: <input type="date" name="to_date" required></label><br>
+    <label>Issue Date: <input type="date" name="issue_date" required></label><br>
+    <button type="submit">Create Certificate</button>
+  </form>
+</body>
+</html>

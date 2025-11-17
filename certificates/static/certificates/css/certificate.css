@@ -1,0 +1,14 @@
+body { font-family: 'Helvetica', Arial, sans-serif; background: #fff; color: #1f2937; }
+.border { width: 210mm; margin: auto; padding: 20mm; box-sizing: border-box; }
+.top { display:flex; justify-content:space-between; align-items:center; }
+.logo { height: 50px; }
+.iso { height: 50px; }
+h1 { text-align:center; color:#0b5ed7; margin-top: 10mm; font-size: 24pt; }
+.recipient { text-align:center; font-size: 18pt; margin-top: 6mm; font-weight:700; }
+.desc { text-align:center; margin-top:6mm; font-size:12pt; }
+.duration, .issue, .approval { text-align:center; margin-top:4mm; font-size:10pt; color:#374151; }
+.bottom { display:flex; justify-content:space-between; align-items:center; margin-top: 20mm; }
+.qr img { width:120px; height:120px; }
+.signs { display:flex; gap: 20px; }
+.sig img { width: 160px; height:60px; object-fit:contain; }
+footer { text-align:center; margin-top:12mm; font-size:9pt; color:#6b7280; }
